@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="IA-Project" default="compile" basedir=".">
+    
+    <!-- Propriétés du projet -->
+    <property name="src.dir" value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="lib.dir" value="lib"/>
+    <property name="docs.dir" value="Docs"/>
+    
+    <!-- Classpath incluant les bibliothèques -->
+    <path id="classpath">
+        <fileset dir="${lib.dir}">
+            <include name="**/*.jar"/>
+        </fileset>
+        <pathelement location="${build.dir}"/>
+    </path>
+    
+    <!-- Initialisation : création des répertoires -->
+    <target name="init">
+        <mkdir dir="${build.dir}"/>
+        <echo message="Répertoires initialisés"/>
+    </target>
+    
+    <!-- Nettoyage : suppression du répertoire build -->
+    <target name="clean" description="Supprime les fichiers compilés">
+        <delete dir="${build.dir}"/>
+        <echo message="Répertoire build nettoyé"/>
+    </target>
+    
+    <!-- Compilation de tous les packages -->
+    <target name="compile" depends="init" description="Compile tous les fichiers Java">
+        <javac srcdir="${src.dir}" 
+               destdir="${build.dir}" 
+               includeantruntime="false"
+               debug="true"
+               encoding="UTF-8">
+            <classpath refid="classpath"/>
+            <include name="**/*.java"/>
+        </javac>
+        <echo message="Compilation réussie"/>
+    </target>
+    
+    <!-- Recompilation complète (clean + compile) -->
+    <target name="rebuild" depends="clean,compile" description="Nettoie et recompile tout">
+        <echo message="Recompilation complète terminée"/>
+    </target>
+    
+    <!-- Exécution du test modelling -->
+    <target name="run-modelling" depends="compile" description="Exécute les tests du package modelling">
+        <java classname="modelling.Test" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+    
+    <!-- Exécution du main modelling -->
+    <target name="run-modelling-main" depends="compile" description="Exécute le Main du package modelling">
+        <java classname="modelling.Main" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+    
+    <!-- Exécution du test planning -->
+    <target name="run-planning" depends="compile" description="Exécute les tests du package planning">
+        <java classname="planning.Test" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+    
+    <!-- Exécution du main planning -->
+    <target name="run-planning-main" depends="compile" description="Exécute le Main du package planning">
+        <java classname="planning.Main" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+    
+    <!-- Exécution des démos de planning -->
+    <target name="run-bfs-demo" depends="compile" description="Exécute la démo BFS">
+        <java classname="planning.BFSDemo" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+    
+    <target name="run-dfs-demo" depends="compile" description="Exécute la démo DFS">
+        <java classname="planning.DFSDemo" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+    
+    <target name="run-dijkstra-demo" depends="compile" description="Exécute la démo Dijkstra">
+        <java classname="planning.DijkstraDemo" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+    
+    <target name="run-astar-demo" depends="compile" description="Exécute la démo A*">
+        <java classname="planning.AstarDemo" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+    
+    <!-- Exécution du test cp (CSP) -->
+    <target name="run-cp" depends="compile" description="Exécute les tests du package cp">
+        <java classname="cp.Test" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+    
+    <!-- Exécution de tous les tests -->
+    <target name="run-all-tests" depends="compile" description="Exécute tous les tests">
+        <echo message="=== Tests modelling ==="/>
+        <antcall target="run-modelling"/>
+        <echo message=""/>
+        <echo message="=== Tests planning ==="/>
+        <antcall target="run-planning"/>
+        <echo message=""/>
+        <echo message="=== Tests cp ==="/>
+        <antcall target="run-cp"/>
+    </target>
+    
+    <!-- Target par défaut : run (exécute les tests cp) -->
+    <target name="run" depends="run-cp" description="Exécute les tests CSP par défaut"/>
+    
+    <!-- Affichage de l'aide -->
+    <target name="help" description="Affiche l'aide">
+        <echo message="Targets disponibles :"/>
+        <echo message="  ant clean           - Nettoie le projet"/>
+        <echo message="  ant compile         - Compile tous les fichiers"/>
+        <echo message="  ant rebuild         - Nettoie et recompile"/>
+        <echo message="  ant run             - Exécute les tests cp (défaut)"/>
+        <echo message="  ant run-cp          - Exécute les tests cp"/>
+        <echo message="  ant run-modelling   - Exécute les tests modelling"/>
+        <echo message="  ant run-planning    - Exécute les tests planning"/>
+        <echo message="  ant run-all-tests   - Exécute tous les tests"/>
+        <echo message="  ant run-bfs-demo    - Exécute la démo BFS"/>
+        <echo message="  ant run-dfs-demo    - Exécute la démo DFS"/>
+        <echo message="  ant run-dijkstra-demo - Exécute la démo Dijkstra"/>
+        <echo message="  ant run-astar-demo  - Exécute la démo A*"/>
+        <echo message="  ant help            - Affiche cette aide"/>
+    </target>
+    
+</project>
